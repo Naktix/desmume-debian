@@ -30,7 +30,7 @@ jobs:
             curl \
             jq
 
-          echo "tag=$(curl -fsSL https://api.github.com/repos/TASEmulators/desmume/releases/latest | jq -r '.tag_name')" >> "$GITHUB_OUTPUT"
+          echo "tag=$(curl -fsSL --retry 3 --retry-delay 2 https://api.github.com/repos/TASEmulators/desmume/releases/latest | jq -r '.tag_name')" >> "$GITHUB_OUTPUT"
 
       - name: check version
         run: |
